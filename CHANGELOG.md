@@ -2,6 +2,15 @@
 
 本ファイルはプラグインのすべてのバージョン変更を記録します。
 
+## 2.12.0
+
+- **`/wpsg/v1/inspect/fees` に `signup`（会員登録したときに実際に使われる会費を決める設定）を追加。** 集中管理側（WPSM）の「Stripe（モード・会費）」ページで、「設定に入っている会費」ではなく「いま有料会員登録すると月額・年額どちらが、いくらで適用されるか」を判定するため。従来の `plans` は月会費・年会費の欄や、置いてあるフォームのプランを並べるだけで、どれが登録に使われるかは分からなかった。
+  - `signup.um`：Ultimate Member の登録フォーム（公開中・最大20件）が付ける会員区分（UM と同じ決め方：フォームの個別設定 → UM の「登録時の区分」→ WP の既定の区分）、区分を選ばせる欄（`role_select`／`role_radio`）の選択肢、フォームを置いている公開ページ。関係する会員区分ごとの「登録後の移動先」（`um_role_{ID}_meta` の `_um_auto_approve_act`・`_um_auto_approve_url`）と、移動先がこのサイトの公開ページなら そこに置いてある WP Full Pay のフォーム名・BankPay の申込ページ（`bkp_entry`）か。
+  - `signup.members`：WP Full Pay Members の「会員区分 ↔ プラン」の対応（`fullstripe_options` の `wpfs_members_role_plans`）を、フォームに入っているプランの金額・通貨・周期・お試し日数・初期費用・フォーム名に置き換えたもの。**Stripe の価格IDは返さない**（どのフォームにも無い価格なら `found: false`）。
+  - `signup.bankpay`：BankPay の課金サイクル（`bkp_op_billing_cycle`。未保存・不正は申込ページと同じく `monthly`）、月会費・年会費の欄の金額（カンマ区切りの複数を配列で。従来の `plans` は先頭の金額しか読めていなかった）、入会金、税率、有料会員の区分。
+- いずれも公開ページに出している内容かその設定値。読み取り専用・加算的（`plans`・`pages`・`campaign` は不変）。点検モジュール 1.8.0。
+- 検証：金額の欄の読み方・区分とプランの対応（価格IDが出ないこと）の検査 13 項目。実 WordPress 上で一時データ（UM の登録フォーム2件＝個別の区分／区分を選ばせる欄、登録ページ、WP Full Pay のフォームを置いた移動先、BankPay の申込ページ、課金サイクル＝年額・年会費2件）を作って読み取り、取り消し。
+
 ## 2.11.1
 
 - **CF7 多段フォーム（Contact Form 7 Multi-Step Forms）の確認ステップへの空送信を止める。** locabofood.com で、入力ステップを経ずに確認フォームへ直接送られ、項目がすべて空の管理者宛メールが届き、メール(2)（自動返信・宛先 `[your-email]`）が「You must provide at least one recipient email address.」で失敗して Easy WP SMTP に送信エラーが残った（2026-11-24・25。UA は実在しない書式の古い Chrome＝自動送信）。

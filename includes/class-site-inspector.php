@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
  * 点検モジュールのバージョン
  */
 if (!defined('WPSG_INSPECTOR_VERSION')) {
-    define('WPSG_INSPECTOR_VERSION', '1.7.0'); // 2.11.0：会費・キャンペーンバナーの点検 /inspect/fees（同梱トークン可）
+    define('WPSG_INSPECTOR_VERSION', '1.8.0'); // 2.12.0：/inspect/fees に signup（会員登録したときに実際に使われる会費を決める設定）
 }
 
 /**
